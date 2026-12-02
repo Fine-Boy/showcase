@@ -7,6 +7,7 @@ import cookies from 'js-cookie'
 import { jwtDecode } from "jwt-decode";
 
 const Login = () => {
+  const API_URL = import.meta.env.VITE_API_URL
   const navigate = useNavigate()
   const [isLoading, setIsLoading] = useState(false)
   const [formData, setFormData] = useState({
@@ -19,7 +20,7 @@ const Login = () => {
       e.preventDefault();
       setIsLoading(true)
       const response = await axios.post(
-        "http://localhost:3004/api/auth/login",
+        `${API_URL}/api/auth/login`,
         formData,
       );
          

@@ -7,6 +7,7 @@ import cookies from "js-cookie"
 import { jwtDecode } from "jwt-decode";
 
 const Register = () => {
+  const API_URL = import.meta.env.VITE_API_URL
   const navigate = useNavigate()
   const [formData, setFormData] = useState({
     fullName: "",
@@ -21,7 +22,7 @@ const Register = () => {
     e.preventDefault();
     console.log(formData);
     const response = await axios.post(
-      "http://localhost:3004/api/auth/register",
+      `${API_URL}/api/auth/register`,
       formData,
     );
 

@@ -4,6 +4,7 @@ import cookies from "js-cookie";
 
 
 const Contacts = () => {
+  const API_URL = import.meta.env.VITE_API_URL
   // Holds the message being read, or null when the modal is closed
   const [selected, setSelected] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -12,7 +13,7 @@ const Contacts = () => {
     const fetchContactMessages = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:3004/api/contact",
+          `${API_URL}/api/contact`,
 
           {
             headers: {

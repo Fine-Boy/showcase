@@ -3,6 +3,7 @@ import axios from "axios";
 import cookies from "js-cookie";
 
 const Users = () => {
+  const API_URL = import.meta.env.VITE_API_URL
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const token = cookies.get("token");
@@ -10,7 +11,7 @@ const Users = () => {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await axios.get("http://localhost:3004/api/user/", {
+        const response = await axios.get(`${API_URL}/api/user/`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
