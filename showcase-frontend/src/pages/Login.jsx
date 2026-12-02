@@ -19,7 +19,7 @@ const Login = () => {
       e.preventDefault();
       setIsLoading(true)
       const response = await axios.post(
-        "http://localhost:3001/api/auth/login",
+        "http://localhost:3004/api/auth/login",
         formData,
       );
          
@@ -43,6 +43,7 @@ const Login = () => {
         password: "",
       });
     } catch (error) {
+      console.log(error)
       const errorMessage = error.resposne?.data?.message || error.message || "Something went wrong"
       console.log(errorMessage);
       toast.error(errorMessage);
@@ -98,7 +99,7 @@ const Login = () => {
             type="submit"
             className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700"
           >
-            {isLoading ? "Loadind..." : "Login"}
+            {isLoading ? "Loading..." : "Login"}
           </button>
         </form>
 

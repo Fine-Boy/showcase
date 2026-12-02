@@ -1,32 +1,61 @@
 import axios from "axios";
-import cookies from "js-cookie"
+import cookies from "js-cookie";
 import { useState, useEffect } from "react";
 
-
 const Dashboard = () => {
-  const [ messages, setMessages] = useState([])
+  const [messages, setMessages] = useState([]);
   // Placeholder numbers, replace with real data from your backend later
-  const totalUsers = 1284;
-  const totalMessages = 86;
-  const totalAdmins = 3;
-  const token = cookies.get("token")
+  const [analytics, setAnalytics] = useState({
+    totalusers: 0,
 
-  useEffect(()=> {
-      const fetchMessages = async() =>{
-    const response = await axios.get("http://localhost:3001/api/contact", {
-      headers: {
-        Authorization: `Bearer ${token}`
+    totalMessages: 0,
+
+    totalAdmin: 0,
+  });
+  const token = cookies.get("token");
+
+  useEffect(() => {
+    const fetchMessages = async () => {
+      const response = await axios.get("http://localhost:3004/api/contact", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setMessages(response.data.data);
+    };
+
+    fetchMessages();
+  }, [token]);
+
+  useEffect(() => {
+    const fetchAnalytics = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:3004/api/user/analytics",
+
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+
+        console.log(response.data);
+
+        setAnalytics(response.data.data);
+      } catch (error) {
+        console.log(error.response?.data?.message || error.message);
       }
-    })
+    };
 
-    setMessages(response.data.data);
-    
-  }
+    fetchAnalytics();
+  }, [token]);
+  const totalUsers = analytics.totalusers;
 
-  fetchMessages()
-  }, [token])
+const totalMessages = analytics.totalMessages;
 
-  
+const totalAdmins = analytics.totalAdmin;
 
   return (
     <div className="space-y-8">
@@ -58,7 +87,7 @@ const Dashboard = () => {
 
         <div className="mt-4 divide-y divide-gray-100">
           {messages.length === 0 && <p>Loading...</p>}
-          {messages.slice(0,4).map((message) => (
+          {messages.slice(0, 4).map((message) => (
             <div key={message._id} className="py-3">
               <div className="flex justify-between">
                 <p className="text-sm font-medium text-gray-800">

@@ -15,10 +15,13 @@ const Register = () => {
   });
 
   const handleSubmit = async (e) => {
+    try{
+
+    
     e.preventDefault();
     console.log(formData);
     const response = await axios.post(
-      "http://localhost:3001/api/auth/register",
+      "http://localhost:3004/api/auth/register",
       formData,
     );
 
@@ -41,7 +44,10 @@ const Register = () => {
       fullName: "",
       email: "",
       password: "",
-    });
+    });}
+    catch(error){
+      console.log(error)
+    }
   };
 
   const handleChange = (e) => {

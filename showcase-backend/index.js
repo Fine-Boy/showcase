@@ -3,6 +3,8 @@ import mongoose from "mongoose"
 import dotenv from "dotenv"
 import contactRoute from "./routes/contact.router.js"
 import authRoute from "./routes/auth.route.js"
+import userRoute from "./routes/user.route.js"
+import analyticsRoute from "./routes/analytics.routes.js"
 import cors from "cors"
 
 dotenv.config()
@@ -18,6 +20,8 @@ app.get("/", (req, res)=> {
 })
 app.use("/api/contact", contactRoute)
 app.use("/api/auth", authRoute)
+app.use('/api/user', userRoute)
+app.use('/api/user/analytics', analyticsRoute)
 
 
 const start = async() => {

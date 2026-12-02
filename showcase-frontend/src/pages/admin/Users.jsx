@@ -1,35 +1,35 @@
-const users = [
-  {
-    id: 1,
-    name: "John Doe",
-    email: "john@example.com",
-    role: "User",
-    joined: "Nov 02, 2026",
-  },
-  {
-    id: 2,
-    name: "Mary Smith",
-    email: "mary@example.com",
-    role: "Admin",
-    joined: "Nov 05, 2026",
-  },
-  {
-    id: 3,
-    name: "Samuel Okoro",
-    email: "samuel@example.com",
-    role: "User",
-    joined: "Nov 11, 2026",
-  },
-  {
-    id: 4,
-    name: "Aisha Bello",
-    email: "aisha@example.com",
-    role: "User",
-    joined: "Nov 18, 2026",
-  },
-];
+import { useState, useEffect } from "react";
+import axios from "axios";
+import cookies from "js-cookie";
 
 const Users = () => {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const token = cookies.get("token");
+
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response = await axios.get("http://localhost:3004/api/user/", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+        console.log(response.data);
+        setUsers(response.data.data);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchUsers();
+  }, [token]);
+
+  if (loading) {
+    return <p>Loading users...</p>;
+  }
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-800">Users</h1>
@@ -62,12 +62,12 @@ const Users = () => {
 
             <tbody className="divide-y divide-gray-100">
               {users.map((user, index) => (
-                <tr key={user.id} className="hover:bg-gray-50">
+                <tr key={user._id} className="hover:bg-gray-50">
                   <td className="px-6 py-4 text-sm text-gray-500">
                     {index + 1}
                   </td>
                   <td className="px-6 py-4 text-sm font-medium text-gray-800">
-                    {user.name}
+                    {user.fullName}
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-600">
                     {user.email}
